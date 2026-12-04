@@ -35,10 +35,13 @@ echo 'source $HOME/mydotfiles/bash/bashrc.sh' >> ~/.bashrc
 
 # NVIM 
 #####################
-git clone git@github.com:jabarragann/neovim_config.git ~/.config/nvim
-
-# or 
-# git clone https://github.com/jabarragann/nvim_config.git ~/.config/nvim
+if [ -d ~/.config/nvim ]; then
+    echo "~/.config/nvim already exists, skipping clone"
+else
+    # Try SSH first; if it fails (e.g. no SSH key), fall back to HTTPS
+    git clone git@github.com:jabarragann/nvim_config.git ~/.config/nvim \
+        || git clone https://github.com/jabarragann/nvim_config.git ~/.config/nvim
+fi
 
 # Use v0.11.5 for Ubuntu 24.04. Use v0.10.4 for Ubuntu 20.04
 NVIM_VER="v0.11.5" 
