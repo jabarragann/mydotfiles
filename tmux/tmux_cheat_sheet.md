@@ -86,6 +86,7 @@ visual selection, `y` yanks to the system clipboard (OSC52) and exits.
 | mouse drag | select; copied to the clipboard on release, highlight stays until `q` |
 | `shift` + mouse drag | kitty's own selection, bypassing tmux (spans panes) |
 | mouse wheel | scroll tmux history (enters copy mode) |
+| drag a window name onto another (status line) | swap the two windows |
 
 ## Misc
 
