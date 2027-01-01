@@ -45,6 +45,32 @@ source $HOME/mydotfiles/aliases/aliases.sh
 source $HOME/mydotfiles/nnn/nnnrc.sh
 source $HOME/mydotfiles/tmux/kitty_is_tmux.sh
 
+## Functions
+prose_diff() {
+    if [[ "$1" == "help" || "$1" == "--help" ]]; then
+    cat <<'EOF'
+USAGE: prose_diff <from> <to> -- <filename>
+
+Staging area -> working tree
+  prose_diff -- filename
+
+Last commit -> working tree
+   prose_diff HEAD -- filename
+
+Last commit -> staging area
+   prose_diff --staged -- filename
+    
+Between two commits
+  prose_diff HEAD~1 HEAD -- filename
+EOF
+    return
+  fi
+
+  git -c color.diff.old="red strike" -c color.diff.new="green ul" \
+    diff --word-diff=color \
+    --word-diff-regex='[[:alnum:]]+|[^[:space:]]' -U9999 "$@"
+}
+
 ## Prompt
 source ~/mydotfiles/zsh/zshprompt.zsh
 
